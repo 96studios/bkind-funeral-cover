@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>BKind | Funeral cover with heart</title>
+  <title>BKind | Micro‑loans & Funeral Cover with heart</title>
   <!-- Bootstrap 5 + Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -12,51 +12,66 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary-dark: #2bce7d;
+      --primary-darker: #0d0c1e;
+      --soft-accent: #f3f7f6;
+      --text-dark: #0d0c1e;
+      --text-secondary: #6c7e7a;
+      --white: #ffffff;
+      --footer-text: #ced9d6;
+      --icon-bg: #ebf3f2;
+      --shadow-light: rgba(34, 34, 34, 0.02);
+      --placeholder-bg: #cbd5d0;
+    }
+
     * { 
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
       box-sizing: border-box;
     }
+
     body { 
-      background-color: #ffffff; 
-      color: #1e2b2f; 
+      background-color: var(--white); 
+      color: var(--text-dark); 
       overflow-x: hidden;
       width: 100%;
       position: relative;
       margin: 0;
       padding: 0;
+      padding-top: 76px; 
     }
-    .text-primary-dark { color: #1d4e55; }
-    .bg-soft-accent { background-color: #f3f7f6; } 
+    .text-primary-dark { color: var(--primary-dark); }
+    .bg-soft-accent { background-color: var(--soft-accent); } 
     .btn-bkind-primary {
-      background-color: #1d4e55;
+      background-color: var(--primary-dark);
       border: none;
-      color: white;
+      color: var(--white);
       font-weight: 600;
       padding: 0.75rem 2rem;
       border-radius: 60px;
       transition: 0.15s;
     }
     .btn-bkind-primary:hover {
-      background-color: #123b40;
-      color: white;
+      background-color: var(--primary-darker);
+      color: var(--white);
     }
     .btn-bkind-outline {
       background: transparent;
-      border: 2px solid #1d4e55;
-      color: #1d4e55;
+      border: 2px solid var(--primary-dark);
+      color: var(--primary-dark);
       font-weight: 600;
       padding: 0.7rem 2rem;
       border-radius: 60px;
     }
     .btn-bkind-outline:hover {
-      background-color: #1d4e55;
-      color: white;
+      background-color: var(--primary-dark);
+      color: var(--white);
     }
 
     .card-product {
       border: none;
       border-radius: 28px;
-      background: white;
+      background: var(--white);
       transition: all 0.2s;
       overflow: hidden;
       height: 100%;
@@ -70,22 +85,46 @@
     .stat-number {
       font-size: 2.5rem;
       font-weight: 700;
-      color: #1d4e55;
+      color: var(--primary-dark);
       line-height: 1.2;
     }
     nav.navbar {
       backdrop-filter: blur(10px);
       background-color: rgba(255,255,255,0.9) !important;
-      box-shadow: 0 4px 20px rgba(34, 34, 34, 0.02);
+      box-shadow: 0 4px 20px var(--shadow-light);
+      transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
     }
+    nav.navbar.scrolled {
+      background-color: #0d0c1e !important;
+      backdrop-filter: none; 
+    }
+    nav.navbar.scrolled .navbar-brand,
+    nav.navbar.scrolled .navbar-brand span,
+    nav.navbar.scrolled .nav-link,
+    nav.navbar.scrolled .navbar-toggler-icon,
+    nav.navbar.scrolled .small.text-secondary,
+    nav.navbar.scrolled i,
+    nav.navbar.scrolled .navbar-nav .nav-link,
+    nav.navbar.scrolled .d-flex span,
+    nav.navbar.scrolled .d-flex i {
+      color: #ffffff !important;
+    }
+    nav.navbar.scrolled img[alt="BKind"] {
+      filter: brightness(0) invert(1);
+    }
+    nav.navbar.scrolled .navbar-toggler {
+      filter: brightness(0) invert(1);
+      border-color: rgba(255,255,255,0.5);
+    }
+    
     .footer-link {
-      color: #ced9d6;
+      color: var(--footer-text);
       text-decoration: none;
       font-size: 0.95rem;
     }
-    .footer-link:hover { color: white; }
+    .footer-link:hover { color: var(--white); }
     .img-placeholder {
-      background-color: #cbd5d0;
+      background-color: var(--placeholder-bg);
       background-size: cover;
       background-position: center;
       min-height: 240px;
@@ -104,32 +143,34 @@
     .about-img {
       background-image: url('/04.jpg');
     }
+    .micro-loans-img {
+      background-image: url('/loan-img.jpg'); 
+    }
+    .funeral-cover-img {
+      background-image: url('/loans.jpeg');
+    }
     .icon-circle {
-      background-color: #ebf3f2;
+      background-color: var(--icon-bg);
       width: 60px;
       height: 60px;
       border-radius: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #1d4e55;
+      color: var(--primary-dark);
       font-size: 1.8rem;
     }
     
-    /* FIX: Prevent horizontal scrolling */
     .container {
-      overflow-x: hidden;
-      max-width: 100%;
-      padding-right: 15px;
-      padding-left: 15px;
-      margin-right: auto;
-      margin-left: auto;
+    overflow-x: hidden;
     }
+    
     .row {
       margin-left: 0;
       margin-right: 0;
       width: 100%;
     }
+    
     [class*="col-"] {
       padding-left: 12px;
       padding-right: 12px;
@@ -138,7 +179,6 @@
       padding-right: 15px;
       padding-left: 15px;
     }
-    /* Fix for contact section */
     #contact .row {
       margin-left: 0;
       margin-right: 0;
@@ -162,13 +202,14 @@
     font-size: 0.9rem;
   }
 }
-/* Adjust navbar container padding on mobile */
 @media (max-width: 991px) {
   .navbar > .container {
     padding-top: 8px;
     padding-bottom: 8px;
   }
-  
+  body {
+    padding-top: 90px;
+  }
 }
 
 body {
@@ -185,23 +226,154 @@ body {
   overflow-y: auto;
 }
 
-body {
-  padding-top: 76px; 
+
+
+@media (max-width: 768px) {
+  .container {
+    padding-right: 20px;
+    padding-left: 20px;
+    overflow-x: hidden;
+  }
+  
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+  
+  [class*="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+    word-wrap: break-word;
+  }
+  
+  h1, h2, h3, h4, h5, h6, p, span, a {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+  }
+  
+  .display-4 {
+    font-size: 2.2rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  .lead {
+    font-size: 1.1rem !important;
+  }
+  
+  .stat-number {
+    font-size: 2rem !important;
+  }
+  
+  .d-flex.gap-4.mt-4 {
+    flex-wrap: wrap;
+    gap: 15px !important;
+  }
+  
+  #contact .row.g-4.justify-content-center {
+    padding: 20px 0;
+  }
+  
+  #contact [class*="col-"] {
+    margin-bottom: 10px;
+  }
+  
+  .btn-bkind-primary, .btn-bkind-outline {
+    width: 100%;
+    margin-bottom: 10px;
+    white-space: normal;
+    word-break: break-word;
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .d-flex.flex-wrap.gap-3.mb-4 {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  
+  .card-product .p-4.p-xl-5 {
+    padding: 1.5rem !important;
+  }
+  
+  .icon-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  footer .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .navbar-brand {
+    font-size: 1.1rem !important;
+  }
+  
+  .navbar-brand img {
+    height: 35px !important;
+  }
+  
+  .img-placeholder {
+    min-height: 200px !important;
+  }
+  
+  .hero-img {
+    height: 300px !important;
+  }
+  
+  .row .col-6 {
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 15px;
+  }
+  
+  .row .col-6 ul {
+    margin-bottom: 0;
+  }
+  
+  #contact .d-flex.align-items-center.gap-2 {
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: center;
+  }
+  
+  .badge.px-3.py-2 {
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
-@media (max-width: 991px) {
-  body {
-    padding-top: 90px;
+@media (max-width: 400px) {
+  .display-4 {
+    font-size: 1.7rem !important;
+  }
+  
+  .section-header {
+    font-size: 1.8rem !important;
+  }
+  
+  .stat-number {
+    font-size: 1.6rem !important;
+  }
+  
+  .btn-bkind-primary, .btn-bkind-outline {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem !important;
   }
 }
   </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg fixed-top py-3">
-      <div class="container">
-    <a class="navbar-brand fw-bold fs-3" href="#">
-      <span style="color: #1d4e55;">BKind</span> <span style="font-weight:400; color:#6c7e7a;">| protect with heart</span>
+<nav class="navbar navbar-expand-lg fixed-top py-3" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3 d-flex align-items-center" href="#">
+      <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 50px; width: auto; margin-right: 8px;"> 
+      <span style="font-weight:400; color: var(--text-secondary);">| kind with heart</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
       <span class="navbar-toggler-icon"></span>
@@ -209,8 +381,8 @@ body {
     <div class="collapse navbar-collapse" id="navbarMain">
       <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
         <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#cover">Our Cover</a></li>
-        <li class="nav-item"><a class="nav-link" href="#claims">Claims</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Our Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why-choose">Why Us</a></li>
         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
@@ -226,16 +398,27 @@ body {
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6">
-        <span class="badge bg-soft-accent text-primary-dark px-3 py-2 rounded-pill mb-4"><i class="bi bi-shield-heart me-1"></i> Funeral cover for SA families</span>
-        <h1 class="display-4 fw-bold lh-1 mb-4" style="letter-spacing: -0.02em;">Be Kind.<br>Protect Your Family.</h1>
-        <p class="lead text-secondary mb-4">Funeral cover designed for South African families who want peace of mind and support when it matters most. Simple, fair, and human.</p>
+        <span class="badge bg-soft-accent text-primary-dark px-3 py-2 rounded-pill mb-4"><i class="bi bi-shield-heart me-1"></i> BKind Financial Services · A Member of BKind Group Holdings</span>
+        <h1 class="display-4 fw-bold lh-1 mb-4" style="letter-spacing: -0.02em;">Your Trusted Partner for <br>Micro‑Loans & Funeral Cover</h1>
+        <p class="lead text-secondary mb-4">Affordable financial solutions designed to support individuals and families when they need it most.</p>
+        <p class="mb-4">At BKind Financial Services, kindness is at the centre of everything we do. We provide responsible financial support through accessible micro‑loans and compassionate funeral cover solutions, helping families manage life’s challenges with dignity and peace of mind.</p>
+        <div class="row mb-4">
+          <div class="col-6">
+            <span class="fw-bold fs-5">Micro Loans R500 – R8,000</span><br>
+            <span class="text-secondary">Fast approvals with a simple application process.</span>
+          </div>
+          <div class="col-6">
+            <span class="fw-bold fs-5">Affordable Funeral Cover</span><br>
+            <span class="text-secondary">Protect your loved ones with flexible and reliable funeral plans.</span>
+          </div>
+        </div>
         <div class="d-flex flex-wrap gap-3 mb-4">
-          <a href="#" class="btn btn-bkind-primary px-5 py-3"><i class="bi bi-file-text me-2"></i>Get a Quote</a>
-          <a href="#" class="btn btn-bkind-outline px-5 py-3"><i class="bi bi-chat-dots me-2"></i>Speak to Adviser</a>
+          <a href="#" class="btn btn-bkind-primary px-5 py-3"><i class="bi bi-file-text me-2"></i>Apply for a Loan</a>
+          <a href="#" class="btn btn-bkind-outline px-5 py-3"><i class="bi bi-shield me-2"></i>Get Funeral Cover</a>
         </div>
         <div class="d-flex gap-4 mt-4">
           <div><span class="stat-number">15+</span> <span class="text-secondary">years serving</span></div>
-          <div><span class="stat-number">24h</span> <span class="text-secondary">claims</span></div>
+          <div><span class="stat-number">24h</span> <span class="text-secondary">claims/approvals</span></div>
           <div><span class="stat-number">100%</span> <span class="text-secondary">SA owned</span></div>
         </div>
       </div>
@@ -246,82 +429,105 @@ body {
   </div>
 </section>
 
-<section class="py-5 bg-soft-accent" id="cover">
+<section class="py-5 bg-soft-accent" id="about">
   <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h2 class="section-header mb-3">About BKind Financial Services</h2>
+        <p class="fw-medium text-primary-dark mb-2">Protection with Kindness</p>
+        <p>BKind Financial Services is a South African financial services provider specialising in micro‑loans and funeral cover solutions designed to support individuals and families. We are a proud member of BKind Group Holdings, a multi‑purpose services group committed to delivering essential services with a strong human focus across South Africa.</p>
+        <p class="fst-italic">“Financial services should be human, ethical, and compassionate.”</p>
+        <p>Through responsible lending and affordable funeral cover, we help individuals manage financial challenges while protecting families with dignity and care. Our purpose is to ensure that individuals and families receive financial support, protection, and respect during both everyday financial needs and life’s most sensitive moments.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="img-placeholder about-img" style="height: 340px; border-radius: 32px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" id="services">
+  <div class="container">
+    <h2 class="section-header text-center mb-5">Our Services</h2>
     <div class="row g-4">
       <div class="col-md-6">
-        <div class="card-product p-4 p-xl-5">
-          <div class="icon-circle mb-4"><i class="bi bi-question-lg"></i></div>
-          <h2 class="h3 fw-bold mb-3">Why choose BKind?</h2>
-          <p class="text-secondary">We understand funerals are emotional. Our job is to make things easier.</p>
-          <div class="row mt-4">
-            <div class="col-6">
-              <ul class="list-unstyled">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-dark me-2"></i>Simple plans</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-dark me-2"></i>Fair premiums</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-dark me-2"></i>Clear terms</li>
-              </ul>
-            </div>
-            <div class="col-6">
-              <ul class="list-unstyled">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-dark me-2"></i>Fast claims</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-dark me-2"></i>Respectful service</li>
-              </ul>
-            </div>
-          </div>
-          <div class="mt-4 p-4 bg-soft-accent rounded-4">
-            <p class="fw-medium mb-0">“You are not just a policy number. You are part of our community.”</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="card-product p-0 d-flex flex-column h-100">
-          <div class="img-placeholder family-img" style="height: 220px; border-radius: 28px 28px 0 0;"></div>
-          <div class="p-4 p-xl-5">
-            <div class="icon-circle mb-3"><i class="bi bi-people-fill"></i></div>
-            <h2 class="h3 fw-bold mb-3">Our Funeral Cover</h2>
-            <p>Flexible cover for <strong>Main Member, Spouse, Children, Extended Family</strong>.</p>
-            <div class="d-flex gap-3 flex-wrap mt-3">
-              <span class="badge bg-light text-dark py-2 px-3 rounded-pill">Affordable</span>
-              <span class="badge bg-light text-dark py-2 px-3 rounded-pill">Easy apply</span>
-              <span class="badge bg-light text-dark py-2 px-3 rounded-pill">Debit order</span>
-            </div>
-            <p class="mt-4 mb-0 small text-secondary">✅ No complicated language. No hidden surprises.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-5" id="claims">
-  <div class="container">
-    <div class="row g-5">
-      <div class="col-md-6">
         <div class="card-product d-flex flex-column h-100 p-0">
-          <div class="img-placeholder claims-img" style="height: 250px; border-radius: 28px 28px 0 0;"></div>
+          <div class="img-placeholder micro-loans-img" style="height: 240px; border-radius: 28px 28px 0 0;"></div>
           <div class="p-4 p-xl-5">
-            <span class="icon-circle mb-4"><i class="bi bi-headset"></i></span>
-            <h2 class="h3 fw-bold mb-3">Claims Support</h2>
-            <p class="fs-5">Losing someone is hard. We make claims simple and respectful.</p>
-            <p class="text-secondary">Our team guides you step by step. We're here for you 24/7.</p>
+            <span class="icon-circle mb-3"><i class="bi bi-cash-stack"></i></span>
+            <h3 class="h3 fw-bold mb-3">Micro Loans</h3>
+            <p>Our micro‑loan solutions provide quick and responsible access to short‑term funding when you need it most.</p>
+            <p class="fw-semibold">Loan amounts: <span class="text-primary-dark">R500 – R8,000</span></p>
+            <p>Micro‑loans can assist with:</p>
+            <div class="row">
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-check-circle-fill text-primary-dark me-1 small"></i> Emergency expenses</li>
+                  <li><i class="bi bi-check-circle-fill text-primary-dark me-1 small"></i> School fees</li>
+                  <li><i class="bi bi-check-circle-fill text-primary-dark me-1 small"></i> Medical costs</li>
+                  <li><i class="bi bi-check-circle-fill text-primary-dark me-1 small"></i> Household needs</li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-check-circle-fill text-primary-dark me-1 small"></i> Transport expenses</li>
+                  <li><i class="bi bi-check-circle-fill text-primary-dark me-1 small"></i> Temporary financial challenges</li>
+                </ul>
+              </div>
+            </div>
+            <p class="mt-2 small">These loans are designed to provide fast financial relief while maintaining responsible lending practices.</p>
             <hr>
-            <div><i class="bi bi-telephone me-2"></i><strong>015 005 2026</strong>  |  <strong>012 002 2026</strong></div>
+            <p class="fw-semibold">✅ Key Benefits:</p>
+            <div class="row small">
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li>✔ Fast approval within 24h</li>
+                  <li>✔ Simple online/agent-assisted</li>
+                  <li>✔ R500 – R8,000 flexible amounts</li>
+                  <li>✔ Affordable repayment plans</li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li>✔ Secure & confidential</li>
+                  <li>✔ No hidden fees</li>
+                  <li>✔ Affordability checks</li>
+                  <li>✔ Easy digital applications</li>
+                </ul>
+              </div>
+            </div>
+            <a href="#" class="btn btn-bkind-primary mt-4 w-100">Apply Now <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
       </div>
       <div class="col-md-6">
         <div class="card-product d-flex flex-column h-100 p-0">
-          <div class="img-placeholder about-img" style="height: 250px; border-radius: 28px 28px 0 0;"></div>
+          <div class="img-placeholder funeral-cover-img" style="height: 240px; border-radius: 28px 28px 0 0;"></div>
           <div class="p-4 p-xl-5">
-            <span class="icon-circle mb-4"><i class="bi bi-tree"></i></span>
-            <h2 class="h3 fw-bold mb-3">About BKind</h2>
-            <p>Built on one simple belief: <strong>Be kind to one another.</strong> Financial services should feel human.</p>
-            <p class="fst-italic text-secondary">"We serve South African communities with honesty and compassion."</p>
-            <div class="bg-soft-accent p-3 rounded-3 mt-3">
-              <p class="mb-1 fw-semibold">Our commitment</p>
-              <p class="small mb-0">Speak clearly · Answer with patience · Treat you with respect · Do what we say.</p>
+            <span class="icon-circle mb-3"><i class="bi bi-headset"></i></span>
+            <h3 class="h3 fw-bold mb-3">Funeral Cover</h3>
+            <p>Funeral cover provides financial protection and peace of mind for families during difficult times. Funeral expenses can place significant financial pressure on families. Our funeral cover ensures loved ones can be honoured with dignity and respect without financial strain.</p>
+            <p class="fw-semibold mt-3">✅ Key Benefits:</p>
+            <div class="row small">
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li>✔ Affordable monthly premiums</li>
+                  <li>✔ Flexible cover: indiv/family</li>
+                  <li>✔ Cover R10,000 – R100,000</li>
+                  <li>✔ No medical exams</li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="list-unstyled">
+                  <li>✔ Fast claims support</li>
+                  <li>✔ Accidental death benefit</li>
+                  <li>✔ Optional funeral transport</li>
+                  <li>✔ Memorial support</li>
+                </ul>
+              </div>
             </div>
+            <p class="small mt-2">Our funeral plans are designed to provide peace of mind and financial security when families need it most.</p>
+            <a href="#" class="btn btn-bkind-outline mt-4 w-100">Get Funeral Cover <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -329,22 +535,93 @@ body {
   </div>
 </section>
 
-<section class="py-5 bg-soft-accent" id="contact">
+<section class="py-5 bg-soft-accent" id="why-choose">
+  <div class="container">
+    <h2 class="section-header text-center mb-4">Why Choose BKind Financial Services</h2>
+    <p class="lead text-center mb-5">Kindness at the Centre of Everything We Do</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card-product p-4 h-100">
+          <i class="bi bi-heart-fill fs-1 text-primary-dark mb-3"></i>
+          <h5 class="fw-bold">Trusted Member of BKind Group Holdings</h5>
+          <p class="text-secondary">Part of a growing services group committed to serving communities.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-product p-4 h-100">
+          <i class="bi bi-cash fs-1 text-primary-dark mb-3"></i>
+          <h5 class="fw-bold">Transparent and Affordable</h5>
+          <p class="text-secondary">Simple financial products with clear pricing and no hidden costs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-product p-4 h-100">
+          <i class="bi bi-clock fs-1 text-primary-dark mb-3"></i>
+          <h5 class="fw-bold">Fast and Convenient</h5>
+          <p class="text-secondary">Quick approvals and easy application processes.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-product p-4 h-100">
+          <i class="bi bi-people fs-1 text-primary-dark mb-3"></i>
+          <h5 class="fw-bold">Compassionate Support</h5>
+          <p class="text-secondary">Our team supports families during life’s most sensitive moments.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-product p-4 h-100">
+          <i class="bi bi-shield-check fs-1 text-primary-dark mb-3"></i>
+          <h5 class="fw-bold">Responsible Financial Services</h5>
+          <p class="text-secondary">We follow responsible lending practices and ethical standards.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-product p-4 h-100">
+          <i class="bi bi-eye fs-1 text-primary-dark mb-3"></i>
+          <h5 class="fw-bold">Our Vision</h5>
+          <p class="text-secondary">To become South Africa’s leading compassionate financial services provider.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5 g-4">
+      <div class="col-lg-6">
+        <div class="card-product p-4">
+          <h4 class="fw-bold">Our Mission</h4>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check-lg text-primary-dark me-2"></i>Provide affordable and transparent financial products</li>
+            <li><i class="bi bi-check-lg text-primary-dark me-2"></i>Support families with dignity during times of loss</li>
+            <li><i class="bi bi-check-lg text-primary-dark me-2"></i>Deliver accessible financial support through responsible lending</li>
+            <li><i class="bi bi-check-lg text-primary-dark me-2"></i>Operate with professionalism, integrity, and kindness</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card-product p-4">
+          <h4 class="fw-bold">Our Core Values</h4>
+          <div class="row">
+          <p class="mt-4 fst-italic mb-0">“At BKind Financial Services, we believe financial protection should be human, ethical, and kind. We exist to protect families, preserve dignity, provide peace of mind when it matters most.”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" id="contact">
   <div class="container">
     <div class="text-center">
-      <h2 class="section-header">Get Protected Today</h2>
-      <p class="lead col-lg-8 mx-auto mb-5">Give your family peace of mind. Get a quote in minutes.</p>
+      <h2 class="section-header">Contact Us</h2>
+      <p class="lead col-lg-8 mx-auto mb-3"><strong>Head Office:</strong> Centurion, Gauteng, South Africa</p>
       <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5">
-        <a href="#" class="btn btn-bkind-primary px-5 py-3"><i class="bi bi-file-earmark-text"></i> Get My Quote</a>
-        <a href="#" class="btn btn-bkind-outline px-5 py-3"><i class="bi bi-whatsapp"></i> WhatsApp us</a>
+        <a href="#" class="btn btn-bkind-primary px-5 py-3"><i class="bi bi-file-earmark-text"></i> Apply for Loan</a>
+        <a href="#" class="btn btn-bkind-outline px-5 py-3"><i class="bi bi-shield"></i> Get Funeral Cover</a>
       </div>
     </div>
     
-    <!-- Fixed contact section - this was the main culprit -->
     <div class="row g-4 justify-content-center border-top border-bottom py-4">
       <div class="col-12 col-sm-6 col-md-3 d-flex align-items-center gap-2">
         <i class="bi bi-geo-alt-fill fs-4 text-primary-dark flex-shrink-0"></i> 
-        <span class="small">22 Halfway Road, Midrand</span>
+        <span class="small">Midrand, Gauteng, South Africa</span>
       </div>
       <div class="col-12 col-sm-6 col-md-3 d-flex align-items-center gap-2">
         <i class="bi bi-envelope-fill fs-4 text-primary-dark flex-shrink-0"></i> 
@@ -362,19 +639,20 @@ body {
   </div>
 </section>
 
-<footer class="bg-dark text-white pt-5 pb-4">
+<footer style="background-color: #0d0c1e;" class="text-white pt-5 pb-4">
   <div class="container">
     <div class="row">
       <div class="col-md-3 mb-4">
-        <span class="fw-bold fs-4">BKind</span>
-        <p class="small text-white-50 mt-2">Funeral cover with heart. Proudly South African.</p>
+        <span class="fw-bold fs-4">BKind Financial Services</span>
+        <p class="small text-white-50 mt-2">A Member of BKind Group Holdings<br>Protection with Kindness</p>
+        <p class="small text-white-50">Head Office: Centurion, Gauteng</p>
       </div>
       <div class="col-md-3 mb-4">
         <h6 class="fw-semibold">Cover</h6>
         <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Micro Loans</a></li>
+          <li><a href="#" class="footer-link">Funeral Cover</a></li>
           <li><a href="#" class="footer-link">Main member</a></li>
-          <li><a href="#" class="footer-link">Spouse & children</a></li>
-          <li><a href="#" class="footer-link">Extended family</a></li>
         </ul>
       </div>
       <div class="col-md-3 mb-4">
@@ -402,5 +680,21 @@ body {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    const navbar = document.getElementById('mainNavbar');
+    const scrollTrigger = 2; 
+    function updateNavbarOnScroll() {
+      if (window.scrollY >= scrollTrigger) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', updateNavbarOnScroll);
+    updateNavbarOnScroll();
+  })();
+</script>
 </body>
 </html>
