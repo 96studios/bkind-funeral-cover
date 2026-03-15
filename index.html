@@ -13,10 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-dark: #2bce7d;
-      --primary-darker: #0d0c1e;
+      --primary-dark: #00aeef;
+      --primary-darker: #0c224f;
       --soft-accent: #f3f7f6;
-      --text-dark: #0d0c1e;
+      --text-dark: #0c224f;
       --text-secondary: #6c7e7a;
       --white: #ffffff;
       --footer-text: #ced9d6;
@@ -38,7 +38,7 @@
       position: relative;
       margin: 0;
       padding: 0;
-      padding-top: 76px; 
+      padding-top: 90px; 
     }
     .text-primary-dark { color: var(--primary-dark); }
     .bg-soft-accent { background-color: var(--soft-accent); } 
@@ -93,9 +93,11 @@
       background-color: rgba(255,255,255,0.9) !important;
       box-shadow: 0 4px 20px var(--shadow-light);
       transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
     nav.navbar.scrolled {
-      background-color: #0d0c1e !important;
+      background-color: #0c224f!important;
       backdrop-filter: none; 
     }
     nav.navbar.scrolled .navbar-brand,
@@ -312,7 +314,7 @@ body {
   }
   
   .navbar-brand img {
-    height: 35px !important;
+    height: 45px !important;  /* increased for larger logo appearance on mobile */
   }
   
   .img-placeholder {
@@ -372,8 +374,9 @@ body {
 <nav class="navbar navbar-expand-lg fixed-top py-3" id="mainNavbar">
   <div class="container">
     <a class="navbar-brand fw-bold fs-3 d-flex align-items-center" href="#">
-      <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 50px; width: auto; margin-right: 8px;"> 
-      <span style="font-weight:400; color: var(--text-secondary);">| kind with heart</span>
+      <!-- BIGGER LOGO: height increased from 50px to 70px (desktop), still respects mobile media -->
+      <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 70px; width: auto; margin-right: 8px;"> 
+      <span style="font-weight:400; color: #0c224f; margin-top: 10px;">| kind with heart</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
       <span class="navbar-toggler-icon"></span>
@@ -639,11 +642,15 @@ body {
   </div>
 </section>
 
-<footer style="background-color: #0d0c1e;" class="text-white pt-5 pb-4">
+<footer style="background-color: #0c224f;" class="text-white pt-5 pb-4">
   <div class="container">
     <div class="row">
       <div class="col-md-3 mb-4">
-        <span class="fw-bold fs-4">BKind Financial Services</span>
+        <!-- FOOTER LOGO ADDED (exactly as requested) : logo + tagline -->
+        <div class="d-flex align-items-center mb-2">
+          <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 60px; width: auto; margin-right: 8px; filter: brightness(0) invert(1);"> 
+          <span hidden class="fw-bold fs-5" style="color: #fff;">BKind</span>
+        </div>
         <p class="small text-white-50 mt-2">A Member of BKind Group Holdings<br>Protection with Kindness</p>
         <p class="small text-white-50">Head Office: Centurion, Gauteng</p>
       </div>
