@@ -88,17 +88,40 @@
       color: var(--primary-dark);
       line-height: 1.2;
     }
+  
     nav.navbar {
-      backdrop-filter: blur(10px);
-      background-color: rgba(255,255,255,0.9) !important;
-      box-shadow: 0 4px 20px var(--shadow-light);
-      transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
-      padding-top: 12px;
-      padding-bottom: 12px;
+      background-color: #0c224f !important;      
+      backdrop-filter: none;                     
+      transition: none;                         
+      padding-top: 5px;
+      padding-bottom: 5px;
     }
+
+
+
+    nav.navbar .navbar-brand,
+    nav.navbar .navbar-brand span,
+    nav.navbar .nav-link,
+    nav.navbar .navbar-toggler-icon,
+    nav.navbar .small.text-secondary,
+    nav.navbar i,
+    nav.navbar .navbar-nav .nav-link,
+    nav.navbar .d-flex span,
+    nav.navbar .d-flex i {
+      color: #ffffff !important;
+    }
+
+    nav.navbar img[alt="BKind"] {
+      filter: brightness(0) invert(1);
+    }
+
+    nav.navbar .navbar-toggler {
+      border-color: rgba(255,255,255,0.5);
+      filter: brightness(0) invert(1);
+    }
+
     nav.navbar.scrolled {
-      background-color: #0c224f!important;
-      backdrop-filter: none; 
+      background-color: #0c224f !important; 
     }
     nav.navbar.scrolled .navbar-brand,
     nav.navbar.scrolled .navbar-brand span,
@@ -118,7 +141,7 @@
       filter: brightness(0) invert(1);
       border-color: rgba(255,255,255,0.5);
     }
-    
+
     .footer-link {
       color: var(--footer-text);
       text-decoration: none;
@@ -314,7 +337,7 @@ body {
   }
   
   .navbar-brand img {
-    height: 45px !important;  /* increased for larger logo appearance on mobile */
+    height: 80px !important;
   }
   
   .img-placeholder {
@@ -371,12 +394,11 @@ body {
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg fixed-top py-3" id="mainNavbar">
+<nav class="navbar navbar-expand-lg fixed-top py-0" id="mainNavbar">
   <div class="container">
     <a class="navbar-brand fw-bold fs-3 d-flex align-items-center" href="#">
-      <!-- BIGGER LOGO: height increased from 50px to 70px (desktop), still respects mobile media -->
-      <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 70px; width: auto; margin-right: 8px;"> 
-      <span style="font-weight:400; color: #0c224f; margin-top: 10px;">| kind with heart</span>
+      <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 120px; width: auto; margin-right: 0px;"> 
+      <span style="font-weight:400; color: white; margin-top: 16px;">| kind with heart</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
       <span class="navbar-toggler-icon"></span>
@@ -397,7 +419,7 @@ body {
   </div>
 </nav>
 
-<section class="position-relative pt-4 pb-5" id="home">
+<section class="position-relative pt-4 pb-5" id="home" style="margin-top: 40px;">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6">
@@ -646,9 +668,8 @@ body {
   <div class="container">
     <div class="row">
       <div class="col-md-3 mb-4">
-        <!-- FOOTER LOGO ADDED (exactly as requested) : logo + tagline -->
         <div class="d-flex align-items-center mb-2">
-          <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 60px; width: auto; margin-right: 8px; filter: brightness(0) invert(1);"> 
+          <img src="Bkind-Logo-01.svg" alt="BKind" style="height: 100px; width: auto; margin-right: 8px; filter: brightness(0) invert(1);"> 
           <span hidden class="fw-bold fs-5" style="color: #fff;">BKind</span>
         </div>
         <p class="small text-white-50 mt-2">A Member of BKind Group Holdings<br>Protection with Kindness</p>
